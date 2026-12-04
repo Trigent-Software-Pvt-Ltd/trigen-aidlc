@@ -152,6 +152,8 @@ This ensures visibility into progress and prevents incomplete execution.
 ## References
 
 - .kiro/aidlc/references/planning-shared.md - Templates, Sprint guidance, subagent prompts, and tool names
+- .kiro/aidlc/references/story-quality-rubric.md - When sketching Story scopes, keep them rubric-aligned: each carries business context (what/why/outcome), testable ACs, and known dependencies/shared terms. Full ACs, edge cases, NFRs, and design alignment are completed as Task Specs in `/aidlc-design`, but flag gaps now rather than deferring blindly.
+- .kiro/aidlc/references/work-item-template.md - The canonical story/work-item structure these scopes become at Jira transfer
 - .kiro/aidlc/references/backend-selection.md - Backend detection and BackendContext interface
 - .kiro/aidlc/references/backends/gitlab.md - GitLab-specific operations
 - .kiro/aidlc/references/backends/linear.md - Linear-specific operations

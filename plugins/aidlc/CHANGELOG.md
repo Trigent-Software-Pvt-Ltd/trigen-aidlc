@@ -2,6 +2,28 @@
 
 Notable changes. Versions follow SemVer; bump `plugin.json` **and** the root `marketplace.json`.
 
+## 4.33.0 — Story quality: review-feedback improvements to the story artifacts
+
+Acts on review feedback about generated user stories. Strengthens the story/Task-Spec artifacts and
+adds a scored rubric so existing stories can be revised to the standard. Additive; no workflow removed.
+
+- **Work-item template (`work-item-template.md`)** — Overview now requires **what / why / expected
+  outcome** tied to the FR; new **`### Design alignment`** section for UI stories (UI behaviour, metric
+  definitions, exact labels, calculations/formulas, interactions); **`### Non-functional requirements`**
+  (security, tenant isolation, performance, privacy, audit — **measurable**); **Edge cases & error
+  handling** promoted to required when the story touches data/API/UI; ACs must be **independently
+  testable**; new **Epistemic labeling** rule (`[FACT]`/`[INFERRED]`/`[ASSUMED]`, decisions final only
+  when validated) and a **Consistency rule** (shared terms/calcs/rules resolve to one source). Section
+  order + source-map updated.
+- **Task Spec (`task-spec.md`)** — new `## Design Alignment` body section (UI tasks) + sufficiency rule;
+  new validation rule 12 requiring epistemic labeling of Data Contract / Rules / NFRs / Design Alignment.
+- **New references** — `story-quality-rubric.md` (8-dimension PASS/PARTIAL/FAIL scorer, used to review
+  **and revise existing stories**) and `design-alignment.md` (HTML/design → story extraction checklist).
+- **Skill wiring** — `/aidlc-review` scores stories/Task-Specs against the rubric (the revise-existing
+  path) and applies design-alignment for UI; `/aidlc-design` self-checks every Task Spec against the
+  rubric before validation; `/aidlc-elaborate` keeps Story scopes rubric-aligned. Integrity anchors
+  added (suite 74 → 77, all pass).
+
 ## 4.32.0 — One Functional Specification per feature (doctrine change)
 
 Changes the **default artifact shape**: a feature's requirement is now **one BA/PO-authored

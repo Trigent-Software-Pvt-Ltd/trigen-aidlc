@@ -77,6 +77,8 @@ The backend determines where to fetch documentation from:
 - .kiro/aidlc/references/planning-shared.md - Jira/Confluence tool guidance and templates
 - .kiro/aidlc/references/backend-selection.md - Backend detection logic
 - .kiro/aidlc/references/review-criteria.md - Scoring rubrics and checklists
+- .kiro/aidlc/references/story-quality-rubric.md - **Story quality rubric (8 dimensions):** structure/completeness, business context, testable ACs, technical honesty (`[FACT]`/`[INFERRED]`/`[ASSUMED]`), design alignment, edge cases & error handling, dependencies & consistency, measurable NFRs. When reviewing a user story / Task (Story, leaf Task, or Task Spec), score **each** dimension PASS/PARTIAL/FAIL with the concrete fix; verdict **Ready** only when all applicable dimensions PASS. Use this to review *and revise existing stories*, not just new ones.
+- .kiro/aidlc/references/design-alignment.md - For UI stories, check the story captures UI behaviour, metric definitions, exact labels, calculations, and interactions from the design (single-story scope caveat applies)
 - .kiro/aidlc/references/execution-rigor.md - Two-stage review (spec then quality), severity model, the fix-loop + adjudication protocol shared with `/aidlc-sprint`, and **§6 review depth** (fresh-agent/different-model reviewer, security/a11y/performance specialist subagents, review memory)
 - .kiro/aidlc/references/evidence-led-pr.md - The evidence pack an implementation PR must carry; the implementation-review path **requires it to be present** and treats a missing/played-down pack as a finding, not a pass
 - .kiro/aidlc/references/risk-governance.md - Risk class selects the specialist passes (security/a11y/perf) and reviewer depth; HIGH-risk needs proportionate review. After review, optionally emit `review.completed` via `hooks/qmetry-emit.sh` (.kiro/aidlc/references/qmetry360-events.md).
@@ -184,7 +186,7 @@ Spawn one sub-agent per document (or per Epic if reviewing a full set) using the
 
 Spawn all sub-agents in a single message for parallel execution.
 
-**When constructing the sub-agent prompt:** Read review-criteria.md and inject the Documentation Review Rubric (Part 3.1) and Shared Quality Checklists (Part 2) into the Review Criteria section below.
+**When constructing the sub-agent prompt:** Read review-criteria.md and inject the Documentation Review Rubric (Part 3.1) and Shared Quality Checklists (Part 2) into the Review Criteria section below. **When the document under review is a user story, leaf Task, or Task Spec, additionally inject the 8-dimension `story-quality-rubric.md`** and require a per-dimension PASS/PARTIAL/FAIL score with the concrete fix for anything not PASS; for UI stories also apply `design-alignment.md`. This is the path for **revising existing stories** to the current standard — report each gap as an actionable finding (missing business outcome, compound AC, unlabeled `[ASSUMED]` technical claim presented as fact, absent edge-case/NFR coverage, inconsistent shared metric, etc.).
 
 **Sub-agent Prompt Template:**
 

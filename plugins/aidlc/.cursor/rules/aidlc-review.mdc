@@ -11,6 +11,11 @@ Goal: perform a peer/PR review of completed Sprint work. Follow the full workflo
 Summary:
 1. Detect the backend and VCS provider (GitHub vs GitLab) from the repo remote.
 2. Review the PR/MR against the Story acceptance criteria, Task specs, and design/ADRs.
+   When reviewing user stories / Task Specs themselves, score them against the 8-dimension
+   `references/story-quality-rubric.md` (structure, business context, testable ACs, technical honesty
+   with `[FACT]`/`[INFERRED]`/`[ASSUMED]`, design alignment, edge cases, dependencies/consistency,
+   measurable NFRs) — this is the path for **revising existing stories**; UI stories also use
+   `references/design-alignment.md`.
 3. Check test coverage (unit, integration, acceptance), NFRs, and risks.
 4. Produce a structured review as **two explicit verdicts** (spec compliance, then code quality) —
    both required — with a confidence assessment and the shared severity model (Blocking/Important/

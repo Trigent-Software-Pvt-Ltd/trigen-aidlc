@@ -20,21 +20,47 @@ grouping for X" is a defect. `/aidlc-verify` MUST pass the fields below to the a
 
 ## Section order (required unless marked optional)
 
-1. `### Overview` — 2–3 sentences: what this builds and why. *(synthesize from title + primary behaviour + epic context)*
+1. `### Overview` — 2–3 sentences covering **what** this builds, **why** it is needed (the business need), and the **expected outcome / business value**. Tie it to the FR id(s) it delivers. *(synthesize from title + primary behaviour + epic context + the FR's business rationale — do not drop the "why" and "outcome")*
 2. `### User Story` — `As <role/service/persona>, I need <capability> so that <reason>.` *(role from the Epic's target users; capability from the task; reason from the epic outcome)*
 3. `### Scope` — bullets of in-scope behaviour *(from Behaviour + in-scope Rules)*
 4. `### Out of Scope` — from Not in Scope *("None" if empty)*
-5. `### Dependencies` — each dependency mapped to the **real work-tracker key**: `**Blocked by** <KEY> (<U0x-Tyy>) — <reason>` or `Non-blocking: <reason>` *("None" if independent)*
+5. `### Dependencies` — each dependency mapped to the **real work-tracker key**: `**Blocked by** <KEY> (<U0x-Tyy>) — <reason>` or `Non-blocking: <reason>` *("None" if independent)*. Also note any **shared terms / calculations / business rules** this story relies on, each linked to the single source (Business Rules / glossary) so the definition stays identical across the epic — see the **Consistency rule** below.
 6. `### What to build` — `**Goal:** <one line>` then `**Implementation checklist (do all items):**` imperative bullets (ADD / IMPLEMENT / BUILD / EXPOSE / CONFIGURE / DOCUMENT / TEST …) derived from Behaviour + `files`
-7. `### Technical notes` — hard constraints (Rules) + `[ASSUMED]` items (verbatim) + the applicable stack *(optional — omit if none)*
-8. `### APIs and interfaces` — endpoints/methods with request/response shapes from the Data Contract; for UI items list the endpoints **consumed**; "internal service, no HTTP" where applicable *(required when the spec has a Data Contract; else optional)*
-9. `### Acceptance criteria` — the spec's ACs grouped as `**AC 1 — <label>**`, `**AC 2 — …**`, each with Given/When/Then bullets and **concrete values**; include request/response bodies where the Data Contract defines them; then sub-blocks:
+7. `### Technical notes` — hard constraints (Rules) + the applicable stack. **Every technical statement MUST carry an epistemic label** so confirmed requirements are never confused with AI suggestions — see **Epistemic labeling** below. `[ASSUMED]` items are reproduced **verbatim** and are **not** final until validated. *(optional — omit only if there are genuinely no technical notes)*
+8. `### Design alignment` — **required for any UI-facing story.** Capture, from the referenced design/screen: the **UI behaviour** (what the user sees/does), **metric definitions** (what each number means), **exact labels / copy** (verbatim), **calculations / formulas** (inputs → output, rounding, units), and **expected interactions** (clicks, filters, sorts, drill-downs, empty/hover/disabled behaviour). Link the specific design artifact. Use the checklist in `design-alignment.md`. *(omit with "N/A — no UI" for pure backend items)*
+9. `### APIs and interfaces` — endpoints/methods with request/response shapes from the Data Contract; for UI items list the endpoints **consumed**; "internal service, no HTTP" where applicable. Label each as `[FACT]` (defined in design/ADR/contract) or `[INFERRED]`/`[ASSUMED]` where the shape is not yet confirmed. *(required when the spec has a Data Contract; else optional)*
+10. `### Acceptance criteria` — the spec's ACs grouped as `**AC 1 — <label>**`, `**AC 2 — …**`, each **independently testable** (no compound or ambiguous AC), with Given/When/Then bullets and **concrete values**; include request/response bodies where the Data Contract defines them; then sub-blocks:
    - `**Data Contract**` — typed fields *(when present)*
-   - `**Errors & edge cases**` — from the Errors table *(when present)*
+   - `**Edge cases & error handling**` — **required** whenever the story touches data, an API, or a form/UI. Cover, at minimum: missing / incomplete / null data, API failure & timeout, validation errors, empty result sets, and loading states. Each case states the expected, testable behaviour. *(from the Errors table, expanded; "N/A — none apply" only for trivially pure-compute items, with reason)*
    - `**UI States**` — loading / empty / error / success / disabled-permission *(UI items only)*
-10. `### Verification steps` — numbered `Step 1..N`, concrete and runnable, derived from the ACs / sprint test scope
-11. `### Definition of done` — the boilerplate below
-12. `### References` — the deep-links below
+11. `### Non-functional requirements` — **required where relevant** (omit a line with "N/A — <reason>"): **security** (authz/authn, input handling), **tenant isolation** (data scoped to the tenant; cross-tenant access forbidden), **performance** (measurable target, e.g. p95 latency / payload size), **privacy** (PII handling, retention, masking), **audit** (what is logged, by whom, retention). State **measurable** criteria, not aspirations.
+12. `### Verification steps` — numbered `Step 1..N`, concrete and runnable, derived from the ACs / sprint test scope. Include at least one step per **edge case** and per **NFR** criterion that is testable.
+13. `### Definition of done` — the boilerplate below
+14. `### References` — the deep-links below
+
+### Epistemic labeling (confirmed vs AI-suggested)
+
+A reader must be able to tell, at a glance, what is a **confirmed requirement** from what the AI
+**suggested or assumed**. Label every technical statement, API shape, calculation, and NFR target:
+
+- `[FACT]` — traceable to a validated source: the brief/PRD/FR, an approved ADR, the design, the Data
+  Contract, or an existing code/API contract. Cite it (e.g. `[FACT] (ADR-004)`).
+- `[INFERRED]` — reasonably derived from a `[FACT]` but not stated outright. Note what it was derived
+  from.
+- `[ASSUMED]` — an AI assumption with no confirmed source. **Not final.** Must be validated by a human
+  before the story is built; collect these so they can be resolved at the review gate.
+
+**Rule:** a technical decision is **not final** unless it is `[FACT]` (validated). `[ASSUMED]` items
+block "ready for build" until confirmed or converted to `[FACT]`/`[INFERRED]`. Never silently promote
+an assumption to a requirement.
+
+### Consistency rule (shared terms, calculations, business rules)
+
+Any term, metric, calculation, or business rule used by more than one story MUST resolve to a **single
+source of truth** (the Business Rules page / glossary) and be stated **identically** everywhere it
+appears. When a story introduces or depends on one, link that source rather than restating the
+definition in prose — divergent copies across stories are a defect. If no shared source exists yet,
+create the entry first, then reference it.
 
 ### Definition of done (boilerplate)
 
@@ -55,16 +81,18 @@ grouping for X" is a defect. `/aidlc-verify` MUST pass the fields below to the a
 
 | Template section | Task Spec source |
 |---|---|
-| Overview | `## Behaviour` intro + epic context (synthesized) |
+| Overview | `## Behaviour` intro + epic context + FR business rationale (what/why/outcome, synthesized) |
 | User Story | epic target users + task title + epic outcome (synthesized) |
 | Scope | `## Behaviour` + in-scope `## Rules` |
 | Out of Scope | `## Not in Scope` |
-| Dependencies | `dependencies` frontmatter / `## Dependencies` → mapped to work-item keys |
+| Dependencies | `dependencies` frontmatter / `## Dependencies` → mapped to work-item keys; shared terms → Business Rules/glossary links |
 | What to build | Behaviour (goal) + `files` + Behaviour (checklist) |
-| Technical notes | `## Rules` + `## Assumptions` (`[ASSUMED]` verbatim) + stack |
-| APIs and interfaces | `## Data Contract` |
+| Technical notes | `## Rules` + `## Assumptions` (`[ASSUMED]` verbatim) + stack, **each epistemically labeled** |
+| Design alignment | `## Design Alignment` (UI behaviour, metrics, labels, calculations, interactions) — UI items |
+| APIs and interfaces | `## Data Contract` (labeled `[FACT]`/`[INFERRED]`/`[ASSUMED]`) |
 | Acceptance criteria (+ sub-blocks) | `## Acceptance Criteria` + `## Data Contract` + `## Errors & Edge Cases` + `## UI States` |
-| Verification steps | derived from ACs + the epic's sprint `## Test Scope` |
+| Non-functional requirements | `## NFRs` / Rules (security, tenant isolation, performance, privacy, audit — measurable) |
+| Verification steps | derived from ACs + edge cases + testable NFRs + the epic's sprint `## Test Scope` |
 | Definition of done | boilerplate |
 | References | fixed deep-links |
 

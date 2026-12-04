@@ -56,6 +56,7 @@ Human-readable sections consumed by agents as natural language. Agents read thes
 | `## Data Contract` | **Yes if** the task exposes/consumes an API, message, or persists data | Request and response shapes with **field names + types**, status codes, and which values are server-authoritative. Omit only for tasks with no data surface (pure UI layout, config). |
 | `## Errors & Edge Cases` | **Yes if** the task has inputs, external calls, or state | Table of condition → result: validation failures (with status codes), not-found, expiry, conflict/duplicate, rate limits, empty/zero states, timeouts. No "handle errors gracefully" hand-waving — enumerate them. |
 | `## UI States` | **Yes if** the task renders UI | The states the surface must handle: loading, empty, error, success, disabled/permission. |
+| `## Design Alignment` | **Yes if** the task renders UI | What the referenced design specifies: UI behaviour, **metric definitions**, exact **labels/copy** (verbatim), **calculations/formulas** (inputs→output, rounding, units), and **interactions** (click/filter/sort/drill-down). Link the design artifact. Follow `design-alignment.md`. |
 | `## NFRs` | **Yes if** a measurable target applies | Per-task non-functional targets with numbers (latency, rate limit, payload size, retention), traceable to the design/Intent NFRs. |
 | `## Rules` | No | Hard constraints that bound the solution. Include when constraints would not be obvious from Behaviour alone. |
 | `## Assumptions` | **Yes if** any detail was assumed | `[ASSUMED]`-labelled items filled with a default because the input did not specify (e.g. `[ASSUMED] session TTL = 30 min — confirm`). Never leave a silent placeholder; either the value is specified upstream or it appears here for confirmation. |
@@ -80,8 +81,10 @@ Human-readable sections consumed by agents as natural language. Agents read thes
     - the task has a data/API surface but no `## Data Contract` with typed fields and status codes.
     - the task has inputs/external calls/state but no `## Errors & Edge Cases` table.
     - the task renders UI but has no `## UI States`.
+    - the task renders UI but has no `## Design Alignment` capturing metric definitions, exact labels, calculations, and interactions from the design.
     - a measurable NFR applies but no `## NFRs` numbers are given.
 11. **No silent placeholders.** Any value that was not specified upstream must appear as an `[ASSUMED]` item under `## Assumptions` (with a proposed default to confirm), or be resolved via a clarify question during `/aidlc-design`. Vague fillers ("appropriate", "as needed", "handle gracefully", "etc.") in Behaviour/AC/Rules fail validation.
+12. **Epistemic labeling of technical claims.** Technical statements in `## Data Contract`, `## Rules`, `## NFRs`, and `## Design Alignment` carry `[FACT]` (traceable to design/ADR/contract/Business Rules — cite it), `[INFERRED]` (derived from a `[FACT]`), or `[ASSUMED]` (no confirmed source). A decision is **final only when `[FACT]`**; `[ASSUMED]` items are not final and must be validated before the task is built. Never present an AI suggestion as a settled requirement.
 
 ---
 

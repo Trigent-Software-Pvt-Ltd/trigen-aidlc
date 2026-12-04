@@ -154,6 +154,8 @@ Use @${CLAUDE_PLUGIN_ROOT}/references/backend-selection.md to detect the backend
 ### Always Load
 - @${CLAUDE_PLUGIN_ROOT}/references/planning-shared.md - DDD guidance, ADR templates, task templates, tool names
 - @${CLAUDE_PLUGIN_ROOT}/references/task-spec.md - Task Specification schema contract (required for steps 11-12)
+- @${CLAUDE_PLUGIN_ROOT}/references/story-quality-rubric.md - Self-check **every** Task Spec against the 8 dimensions before validation (step 12): business context, testable ACs, technical honesty (`[FACT]`/`[INFERRED]`/`[ASSUMED]` — decisions final only when validated), design alignment, edge cases & error handling, dependencies & consistency, measurable NFRs. A spec that is not **Ready** goes back for revision.
+- @${CLAUDE_PLUGIN_ROOT}/references/design-alignment.md - For any UI task, populate `## Design Alignment` from the design: UI behaviour, metric definitions, exact labels, calculations/formulas, interactions
 - @${CLAUDE_PLUGIN_ROOT}/references/backend-selection.md - Backend detection logic
 - @${CLAUDE_PLUGIN_ROOT}/references/test-classification.md - Test layer classification rules, sprint type → layer mapping, scenario format (required for steps 14-14b)
 - @${CLAUDE_PLUGIN_ROOT}/references/test-reliability.md - Reliability craft for the Test Scope: the pyramid, reliable locators, auto-wait, deterministic mocks, permission/negative-path coverage, and mutation testing to prove the net is real

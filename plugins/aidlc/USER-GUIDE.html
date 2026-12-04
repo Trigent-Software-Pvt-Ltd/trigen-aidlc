@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-DLC — User Guide</title>
+<style>
+  :root{
+    --bg:#0f1420; --panel:#151c2c; --ink:#e7ecf5; --muted:#9aa7bd; --line:#26324a;
+    --accent:#5b8cff; --accent2:#30d5a8; --warn:#ffb020; --chip:#1d2740;
+    --fact:#30d5a8; --inferred:#5b8cff; --assumed:#ffb020;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:linear-gradient(180deg,#0b0f18,#0f1420 240px);color:var(--ink);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px 80px}
+  header.hero{padding:56px 24px 40px;text-align:center;border-bottom:1px solid var(--line);
+    background:radial-gradient(900px 300px at 50% -40px,rgba(91,140,255,.18),transparent)}
+  .hero .wrap{max-width:820px}
+  .kicker{letter-spacing:.22em;text-transform:uppercase;font-size:12px;color:var(--accent);font-weight:700}
+  h1{font-size:40px;margin:.25em 0 .1em;line-height:1.1}
+  .sub{color:var(--muted);font-size:18px;margin:0 auto;max-width:680px}
+  .tldr{margin:28px auto 0;max-width:720px;background:var(--panel);border:1px solid var(--line);
+    border-left:3px solid var(--accent2);border-radius:12px;padding:16px 20px;text-align:left;color:#d7deee}
+  .tldr b{color:#fff}
+  nav.toc{position:sticky;top:0;z-index:5;background:rgba(15,20,32,.9);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);margin-bottom:8px}
+  nav.toc ul{display:flex;flex-wrap:wrap;gap:6px 14px;list-style:none;margin:0;padding:12px 24px;
+    max-width:1040px;margin:0 auto;font-size:13.5px}
+  nav.toc a{color:var(--muted);text-decoration:none;padding:3px 8px;border-radius:6px}
+  nav.toc a:hover{color:#fff;background:var(--chip)}
+  section{margin:40px 0;scroll-margin-top:60px}
+  h2{font-size:25px;margin:0 0 6px;display:flex;align-items:center;gap:12px}
+  h2 .n{font-size:14px;color:var(--accent);background:var(--chip);border:1px solid var(--line);
+    border-radius:8px;min-width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;font-weight:700}
+  h3{font-size:18px;margin:26px 0 6px;color:#fff}
+  p{color:#d7deee;margin:10px 0}
+  a{color:var(--accent)}
+  code{background:#0c1120;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:13.5px;
+    font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace;color:#cfe0ff}
+  pre{background:#0a0e18;border:1px solid var(--line);border-radius:10px;padding:16px 18px;overflow:auto;
+    color:#b9c6df;font-size:13px;line-height:1.5}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px;background:var(--panel);
+    border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#111a2c;color:#cdd8ee;font-weight:600;font-size:13px;letter-spacing:.02em}
+  tr:last-child td{border-bottom:none}
+  td code{white-space:nowrap}
+  ul.clean{padding-left:20px}
+  ul.clean li{margin:7px 0;color:#d7deee}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:16px 0}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .card h4{margin:0 0 6px;font-size:15px;color:#fff}
+  .card p{margin:0;font-size:14px;color:var(--muted)}
+  .pill{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;padding:2px 8px;border-radius:999px;border:1px solid}
+  .pill.fact{color:var(--fact);border-color:rgba(48,213,168,.5);background:rgba(48,213,168,.08)}
+  .pill.inferred{color:var(--inferred);border-color:rgba(91,140,255,.5);background:rgba(91,140,255,.08)}
+  .pill.assumed{color:var(--assumed);border-color:rgba(255,176,32,.5);background:rgba(255,176,32,.08)}
+  .note{background:#141d2e;border:1px solid var(--line);border-left:3px solid var(--warn);
+    border-radius:10px;padding:12px 16px;margin:16px 0;color:#e4e0cf;font-size:14.5px}
+  .flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0;font-size:13.5px}
+  .flow .step{background:var(--chip);border:1px solid var(--line);border-radius:8px;padding:7px 12px;color:#dfe7f6;font-weight:600}
+  .flow .arrow{color:var(--accent);font-weight:700}
+  footer{margin-top:50px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+  .mono{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">AI-Driven Development Lifecycle</div>
+    <h1>AI-DLC — User Guide</h1>
+    <p class="sub">From a one-line intent to reviewed, merged code — with a human approving at every gate and the discipline (test-first, evidence, governance) built into the workflow.</p>
+    <div class="tldr">
+      <b>If you read one thing:</b> run <code>/aidlc-init</code> once, then move through the phases in order —
+      <span class="mono">Intent → Elaborate → Design → Verify → Sprint → Review</span>.
+      Nothing is written to Jira, Confluence, GitLab, or Linear until <b>you</b> approve it.
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <ul>
+    <li><a href="#what">1 · What it is</a></li>
+    <li><a href="#glance">2 · Lifecycle</a></li>
+    <li><a href="#start">3 · Getting started</a></li>
+    <li><a href="#walk">4 · Walkthrough</a></li>
+    <li><a href="#gov">5 · Governance</a></li>
+    <li><a href="#stories">6 · Good stories</a></li>
+    <li><a href="#surfaces">7 · Claude / Cursor / Kiro</a></li>
+    <li><a href="#ref">8 · Commands</a></li>
+    <li><a href="#habits">9 · Habits</a></li>
+  </ul>
+</nav>
+
+<div class="wrap">
+
+  <section id="what">
+    <h2><span class="n">1</span> What AI-DLC is</h2>
+    <p>AI-DLC is a spec-driven lifecycle. Instead of jumping from a prompt straight to code, it builds a thin, auditable chain of artifacts — a Feature, its Epics and Stories, a design with decisions recorded as ADRs, task specifications, then test-first implementation and review. Each step is small, reviewable, and traceable back to the business intent.</p>
+    <div class="cards">
+      <div class="card"><h4>Draft → approve → publish</h4><p>The agent drafts; you approve; only then is anything written to a shared system. This gate is never skipped.</p></div>
+      <div class="card"><h4>Ceremony gears</h4><p>The same steps run whether the work is tiny or large; only the <em>volume</em> of output scales — <code>quick</code>, <code>standard</code>, <code>deep</code>.</p></div>
+      <div class="card"><h4>Evidence over assertion</h4><p>"Done" means tests were executed and passed, with the output captured — not "should work".</p></div>
+    </div>
+    <h3>Terminology (Jira-aligned)</h3>
+<pre>Feature   (top-level goal / initiative)      label aidlc:feature
+└── Epic  (self-contained work area)          label aidlc:epic
+    └── Sprint (grouping of work)             label aidlc:sprint
+        └── Story / Task (implementation item)</pre>
+  </section>
+
+  <section id="glance">
+    <h2><span class="n">2</span> The lifecycle at a glance</h2>
+    <div class="flow">
+      <span class="step">Configure</span><span class="arrow">→</span>
+      <span class="step">Intent</span><span class="arrow">→</span>
+      <span class="step">Elaborate</span><span class="arrow">→</span>
+      <span class="step">Design</span><span class="arrow">→</span>
+      <span class="step">Verify</span><span class="arrow">→</span>
+      <span class="step">Sprint</span><span class="arrow">→</span>
+      <span class="step">Review</span>
+    </div>
+    <table>
+      <thead><tr><th>Phase</th><th>Command</th><th>You give it</th><th>You get back</th></tr></thead>
+      <tbody>
+        <tr><td><b>Configure</b></td><td><code>/aidlc-init</code></td><td>Your Jira/Confluence/GitLab/Linear details</td><td><code>aidlc.config.yaml</code>, optional Constitution + Sprint-0 readiness</td></tr>
+        <tr><td><b>Intent</b></td><td><code>/aidlc-intent</code></td><td>The goal in plain language</td><td>A Feature brief / PRD with risks, NFRs, measurable outcomes</td></tr>
+        <tr><td><b>Elaborate</b></td><td><code>/aidlc-elaborate</code></td><td>An approved Feature</td><td>Epics + Stories + proposed Sprint groupings</td></tr>
+        <tr><td><b>Design</b></td><td><code>/aidlc-design</code></td><td>Approved Epics</td><td>Design document, ADRs, Task Specifications</td></tr>
+        <tr><td><b>Verify</b></td><td><code>/aidlc-verify</code></td><td>The design + specs</td><td>Readiness/coherence check, then transfer to Jira</td></tr>
+        <tr><td><b>Sprint</b></td><td><code>/aidlc-sprint</code></td><td>A Jira ticket (e.g. <code>QI-157</code>)</td><td>Test-first implementation + a PR/MR with evidence</td></tr>
+        <tr><td><b>Review</b></td><td><code>/aidlc-review</code></td><td>A PR/MR or the docs</td><td>Two-stage review (spec then quality) with a verdict</td></tr>
+      </tbody>
+    </table>
+    <p>Supporting skills you can call any time: <code>/aidlc-tdd</code>, <code>/aidlc-debug</code>, <code>/aidlc-verify-completion</code>, <code>/aidlc-refactor</code>, <code>/aidlc-progress</code>, <code>/aidlc-retro</code>, <code>/aidlc-help</code>. You don't have to use every phase every time — in <code>quick</code> gear, Elaborate/Design/Verify fold into the brief and you go almost straight to build.</p>
+  </section>
+
+  <section id="start">
+    <h2><span class="n">3</span> Getting started</h2>
+    <h3>Step 1 — Configure once</h3>
+    <p>Run <code>/aidlc-init</code>. It asks a few questions and writes <code>aidlc.config.yaml</code> to your project root; every other skill reads it, so nothing about your organisation is hardcoded. During init you can also scaffold a <b>Constitution</b> (a versioned statement of principles your Features are checked against) and run a <b>Sprint-0 readiness</b> check (project type, repo/architecture context, who owns approvals, integration readiness, baseline gates).</p>
+    <h3>Step 2 — Pick your ceremony gear</h3>
+    <table>
+      <thead><tr><th>Gear</th><th>What runs</th><th>Use for</th></tr></thead>
+      <tbody>
+        <tr><td><code>quick</code></td><td>Brief → build. Elaborate/Design/Verify fold into the brief.</td><td>Trivial / internal work</td></tr>
+        <tr><td><code>standard</code></td><td>All steps run, each producing a compact single-feature output. <b>Default.</b></td><td>Most features</td></tr>
+        <tr><td><code>deep</code></td><td>The full governed flow: multi-section Intent, Epics, domain model + ADRs, full verify.</td><td>Large / high-risk work</td></tr>
+      </tbody>
+    </table>
+    <div class="note">It's a one-way ratchet: any phase may <b>upgrade</b> the gear if hidden complexity surfaces, never downgrade silently. You can also choose a gear per feature at the start of <code>/aidlc-intent</code>.</div>
+    <h3>Step 3 — Choose a backend</h3>
+    <p>AI-DLC works with <b>GitLab</b> (markdown docs in a repo), <b>Linear</b> (native projects/issues), or <b>Confluence + Jira</b> (pages + issues). Set <code>backend.default</code>; later skills detect the backend from the artifacts automatically.</p>
+  </section>
+
+  <section id="walk">
+    <h2><span class="n">4</span> Walking through a feature</h2>
+    <p>A typical <code>standard</code>-gear run:</p>
+    <ul class="clean">
+      <li><b><code>/aidlc-intent</code></b> — Describe the goal. The agent drafts a Feature brief: the problem, who it's for, the expected outcome, risks, NFRs, and how success is measured. Iterate, then approve.</li>
+      <li><b><code>/aidlc-elaborate</code></b> — Decomposes the Feature into one Epic (or a few, only if genuinely independent, large, and parallelisable) with Stories and a proposed Sprint plan.</li>
+      <li><b><code>/aidlc-design</code></b> — Produces the design document, records decisions as ADRs, and writes <b>Task Specifications</b> — the precise, testable unit each Story breaks into. Self-checks each spec against the story rubric.</li>
+      <li><b><code>/aidlc-verify</code></b> — Readiness + coherence check across the set. On approval, transfers the hierarchy to Jira: Feature → Epic → Sprint → Story/Task with labels and estimates.</li>
+      <li><b><code>/aidlc-sprint QI-123</code></b> — Fetches the ticket, gathers context, plans test-first, implements red → green → refactor, runs the suite, opens a PR/MR with an evidence pack. Pauses before any push, PR, or status change.</li>
+      <li><b><code>/aidlc-review</code></b> — Two explicit verdicts as separate stages: <b>spec compliance</b> then <b>engineering quality</b>. Requires the evidence pack; scales depth to risk.</li>
+    </ul>
+    <div class="note">At every hand-off <b>you</b> are the approver. The agent never promotes its own work past a gate.</div>
+  </section>
+
+  <section id="gov">
+    <h2><span class="n">5</span> Governance &amp; guardrails</h2>
+    <p>AI-DLC carries load-bearing rules and can <em>enforce</em> them, not just suggest them:</p>
+    <ul class="clean">
+      <li><b>draft → approve → publish</b> before any write to a shared system;</li>
+      <li><b>no secrets</b> in artifacts, tickets, commits, or pages;</li>
+      <li><b>EARS acceptance criteria</b> (WHEN/IF/WHILE … THE SYSTEM SHALL …) that are testable;</li>
+      <li><b>risk-based governance</b> — HIGH-risk changes draw a specialist review and an ADR; a readiness/confidence score never overrides a failed mandatory security/compliance gate;</li>
+      <li><b>verify before done</b> — an unexecuted test is <code>NOT RUN</code>, never a pass.</li>
+    </ul>
+    <div class="cards">
+      <div class="card"><h4>advisory <span style="color:var(--muted);font-weight:400">(default)</span></h4><p>Rules applied as guidance; per-gate behaviour is configurable.</p></div>
+      <div class="card"><h4>enforced</h4><p>Protected gates are forced to block and approvals are action-bound: a generic "yes" can't authorise an unspecified write — it's tied to the exact operation, single-use, and expires.</p></div>
+    </div>
+    <p>In Claude Code these run as hooks that can actually block a tool call. On Cursor and Kiro the same rules travel as always-on guidance (see §7).</p>
+  </section>
+
+  <section id="stories">
+    <h2><span class="n">6</span> Writing good stories</h2>
+    <p>Story quality is where AI-DLC earns its trust. The template enforces structure, and a scored rubric reviews stories (new or existing). Every work-item carries, at the right altitude: Overview (what / why / outcome), User story, Scope, Dependencies &amp; consistency, Technical notes, Design alignment (UI), APIs / data contract, Acceptance criteria, Edge cases &amp; error handling, Non-functional requirements, Verification steps, and Definition of done.</p>
+    <h3>Technical honesty — label every technical claim</h3>
+    <p>
+      <span class="pill fact">[FACT]</span> validated — cite the ADR/FR &nbsp;
+      <span class="pill inferred">[INFERRED]</span> derived from a fact &nbsp;
+      <span class="pill assumed">[ASSUMED]</span> an AI/BA default — <b>not final</b> until a human signs off
+    </p>
+    <p>Acceptance criteria must each be <b>independently testable</b> with concrete values. Edge cases cover missing/incomplete data, API failure, validation errors, empty and loading states. NFRs (security, tenant isolation, performance, privacy, audit) carry <b>measurable</b> criteria.</p>
+    <div class="note">To review or revise stories against this standard, run <code>/aidlc-review</code> on them — it scores all eight rubric dimensions (PASS / PARTIAL / FAIL) and returns concrete fixes. See <code>references/story-quality-rubric.md</code> and <code>references/design-alignment.md</code>.</div>
+  </section>
+
+  <section id="surfaces">
+    <h2><span class="n">7</span> Three surfaces: Claude, Cursor, Kiro</h2>
+    <p>The same approach runs on three tools from one source of truth (this plugin):</p>
+    <div class="cards">
+      <div class="card"><h4>Claude Code</h4><p>The full experience: slash-command skills, sub-agents, and enforcing hooks.</p></div>
+      <div class="card"><h4>Cursor</h4><p>Lifecycle &amp; skills mirrored as <code>.cursor/rules/*.mdc</code>; guardrails travel as always-on guidance (no hook runtime, so enforcement is instructional).</p></div>
+      <div class="card"><h4>AWS Kiro</h4><p>Generated port in <code>kiro-dist/.kiro/</code>: skills become Kiro Agent Skills (<code>/aidlc-*</code>), the gate &amp; guardrails become steering, backends connect over MCP. <code>aidlc-sprint</code> is authored natively to take a Jira ticket to a PR test-first.</p></div>
+    </div>
+    <p>The Kiro port is regenerated with <code>tools/build-kiro.py</code> and checked with <code>tools/verify-kiro.sh</code>, so all three stay in sync.</p>
+  </section>
+
+  <section id="ref">
+    <h2><span class="n">8</span> Command reference</h2>
+    <table>
+      <thead><tr><th>Command</th><th>Use it when</th></tr></thead>
+      <tbody>
+        <tr><td><code>/aidlc-init</code></td><td>First-time setup; <code>aidlc.config.yaml</code>, Constitution, Sprint-0 readiness</td></tr>
+        <tr><td><code>/aidlc-intent</code></td><td>Capturing or refining a Feature / initiative</td></tr>
+        <tr><td><code>/aidlc-elaborate</code></td><td>Breaking an approved Feature into Epics, Stories, Sprints</td></tr>
+        <tr><td><code>/aidlc-design</code></td><td>Domain/logical design, ADRs, Task Specifications</td></tr>
+        <tr><td><code>/aidlc-verify</code></td><td>Readiness + coherence check, then transfer to Jira</td></tr>
+        <tr><td><code>/aidlc-sprint</code></td><td>Implementing a specific ticket, test-first, to a PR/MR</td></tr>
+        <tr><td><code>/aidlc-review</code></td><td>Peer-reviewing a PR/MR or the AI-DLC documents</td></tr>
+        <tr><td><code>/aidlc-tdd</code></td><td>Building one behaviour test-first with evidence</td></tr>
+        <tr><td><code>/aidlc-debug</code></td><td>Diagnosing a bug / failing test to root cause</td></tr>
+        <tr><td><code>/aidlc-verify-completion</code></td><td>Confirming work is genuinely done before sign-off</td></tr>
+        <tr><td><code>/aidlc-refactor</code></td><td>Behaviour-preserving cleanup of existing code</td></tr>
+        <tr><td><code>/aidlc-progress</code></td><td>A confidence/risk/progress snapshot</td></tr>
+        <tr><td><code>/aidlc-retro</code></td><td>A retrospective that drafts improvements to the agent's rules</td></tr>
+        <tr><td><code>/aidlc-help</code></td><td>Explaining the methodology and commands</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="habits">
+    <h2><span class="n">9</span> Good habits</h2>
+    <ul class="clean">
+      <li><b>Start at Intent, not at code.</b> The upfront artifacts are what make the build fast and the result traceable.</li>
+      <li><b>Approve deliberately at each gate.</b> The agent waits for you on purpose.</li>
+      <li><b>Treat <code>[ASSUMED]</code> as a to-do.</b> Resolve assumptions before build — they're flagged so they don't slip through as facts.</li>
+      <li><b>Let "done" mean tested.</b> Ask for the executed test output; the verification gate exists to stop false greens.</li>
+      <li><b>Match the gear to the work.</b> Don't run <code>deep</code> for a two-line change, or <code>quick</code> for something risky.</li>
+    </ul>
+  </section>
+
+  <footer>
+    AI-DLC plugin. Run <code>/aidlc-help</code> inside Claude Code or Cursor for an in-session overview, and see <code>CHANGELOG.md</code> for what's changed between versions.
+  </footer>
+
+</div>
+</body>
+</html>

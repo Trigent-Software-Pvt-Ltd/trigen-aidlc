@@ -76,6 +76,9 @@ chk aidlc-elaborate '[Ee]pic' 'epic decomposition'
 chk aidlc-init 'aidlc.config.yaml' 'writes config'
 chk aidlc-init '(readiness|sprint0)' 'sprint 0 readiness'
 chk aidlc-progress 'traceab' 'traceability report'
+chk aidlc-review 'story-quality-rubric' 'story quality rubric wired (revise existing stories)'
+chk aidlc-design 'story-quality-rubric' 'task-spec rubric self-check'
+chk aidlc-elaborate 'story-quality-rubric' 'story scope rubric alignment'
 
 echo
 echo "Total: $((PASS+FAIL)) | ${GRN}PASS $PASS${NC} | ${RED}FAIL $FAIL${NC}"
